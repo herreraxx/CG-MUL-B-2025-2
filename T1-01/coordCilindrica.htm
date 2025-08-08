@@ -296,7 +296,7 @@
                             if (Array.isArray(obj.material)) {
                                 obj.material.forEach(m => m.dispose());
                             } else {
-                                m.dispose();
+                                obj.material.dispose();
                             }
                          }
                     }
@@ -364,11 +364,33 @@
              * @param {number} thetaDegCyl - Ángulo cilíndrico en grados.
              * @param {number} zCyl - Altura cilíndrica.
              */
-            function drawCylindricalVisualization(rCyl, thetaDegCyl, zCyl) {
-                clearVisualization(); // Limpiar elementos previos
 
-                const thetaRadCyl = toRadians(thetaDegCyl);
+            // Dibuja una circunferencia de puntos alrededor del eje Y
 
+// Dibuja una circunferencia de pequeños círculos (esferas) alrededor del eje Y a altura y=30
+function drawCircleOfSpheresAroundY(radius = 50, y = 35, segments = 30, color = 0x39FF14) {
+    for (let i = 0; i < segments; i++) {
+        const angle = (i / segments) * 2 * Math.PI;
+        const x = radius * Math.cos(angle);
+        const z = radius * Math.sin(angle);
+        // Cada punto es una esfera pequeña
+        const sphereGeometry = new THREE.SphereGeometry(2, 16, 16);
+        const sphereMaterial = new THREE.MeshBasicMaterial({ color });
+        const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+        sphere.position.set(x, y, z);
+        scene.add(sphere);
+        currentVisualizationElements.push(sphere);
+    }
+}
+ function drawCylindricalVisualization(rCyl, thetaDegCyl, zCyl) {
+    clearVisualization(); // Limpiar elementos previos
+
+    // Dibuja la circunferencia de pequeños círculos a altura y=30, 30 puntos, color naranja
+    drawCircleOfSpheresAroundY(rCyl, 35, 30, 0x39FF14);
+
+    const thetaRadCyl = toRadians(thetaDegCyl);
+
+    // ...resto del código...
                 // Convertir coordenadas cilíndricas a cartesianas
                 const xCart = rCyl * Math.cos(thetaRadCyl);
                 const yCart = rCyl * Math.sin(thetaRadCyl);
